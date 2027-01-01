@@ -2,7 +2,7 @@
 
 A responsive portfolio for presenting selected web projects, experience, and contact information in one place.
 
-**Live site:** [portfolio-psi-six-24.vercel.app](https://portfolio-psi-six-24.vercel.app/)
+**Live site:** [portfolio-psi-six-24.vercel.app](https://portfolio-psi-six-24.vercel.app/#experiments)
 
 ## What it includes
 
