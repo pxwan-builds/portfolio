@@ -1,27 +1,51 @@
 import Link from "next/link";
-import { Code2, Mail, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="w-full mt-12 py-8 border-t border-zinc-200/10 text-sm text-zinc-500 flex flex-col items-center gap-4">
-      <div className="flex gap-6 mb-2">
-        <Link href="/" className="hover:text-indigo-600 transition">Home</Link>
-        <Link href="/projects" className="hover:text-indigo-600 transition">Projects</Link>
-        <Link href="/contact" className="hover:text-indigo-600 transition">Contact</Link>
-        <a href="/resume.pdf" download className="hover:text-indigo-600 transition">Resume</a>
+    <footer className="relative z-10 w-full border-t border-white/[0.08] bg-[#030304] px-6 md:px-12 lg:px-20 py-10">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-100">
+            {PROFILE.name}
+          </span>
+          <span className="hidden sm:inline text-zinc-700">·</span>
+          <span className="font-mono text-xs text-zinc-500">
+            {PROFILE.location}
+          </span>
+        </div>
+
+        <nav className="flex flex-wrap items-center justify-center gap-6 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+          <Link href="/#work" className="hover:text-white transition-colors">
+            Work
+          </Link>
+          <Link href="/about" className="hover:text-white transition-colors">
+            About
+          </Link>
+          <Link href="/#experiments" className="hover:text-white transition-colors">
+            Experiments
+          </Link>
+          <Link href="/projects" className="hover:text-white transition-colors">
+            Archive
+          </Link>
+          <Link href="/contact" className="hover:text-white transition-colors">
+            Contact
+          </Link>
+          <a
+            href={PROFILE.resumePath}
+            download
+            className="inline-flex items-center gap-1 text-[#ff4d2e] hover:text-white transition-colors"
+          >
+            <span>Resume</span>
+            <ArrowUpRight size={12} />
+          </a>
+        </nav>
+
+        <div className="font-mono text-[11px] text-zinc-500">
+          © {new Date().getFullYear()} {PROFILE.name}
+        </div>
       </div>
-      <div className="flex gap-3 mb-2">
-        <a href="mailto:pawansuthar310@gmail.com" className="p-2 bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-50 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-700 transition" title="Email">
-          <Mail size={18} />
-        </a>
-        <a href="https://github.com/code-addicts" target="_blank" rel="noreferrer" className="p-2 bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-50 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-700 transition" title="GitHub">
-          <Code2 size={18} />
-        </a>
-        <a href="https://PawanSuthar.dev" target="_blank" rel="noreferrer" className="p-2 bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-50 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-700 transition" title="Portfolio">
-          <ArrowUpRight size={18} />
-        </a>
-      </div>
-      <div className="max-w-4xl text-center">© {new Date().getFullYear()} Pawan Suthar — Built with Next.js</div>
     </footer>
   );
 }

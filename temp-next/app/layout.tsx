@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import SmoothScroll from "../components/SmoothScroll";
+import CustomCursor from "../components/CustomCursor";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,13 +16,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Pawan Suthar | Full-Stack Developer",
+    default: "Pawan Suthar | Creative Developer · Full-Stack Developer · AI Builder",
     template: "%s | Pawan Suthar",
   },
   description:
-    "Full-Stack Developer specializing in MERN, automation, and intelligent web solutions. Portfolio, projects, and contact.",
+    "Portfolio of Pawan Suthar (MCA, GLS University) — Creative Developer, Full-Stack Developer, and AI Builder crafting practical digital products, business showcases, AI-assisted workflows, and 3D web experiences.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://PawanSuthar.dev"
   ),
@@ -28,9 +35,9 @@ export const metadata: Metadata = {
     canonical: "https://PawanSuthar.dev/",
   },
   openGraph: {
-    title: "Pawan Suthar | Full-Stack Developer",
+    title: "Pawan Suthar | Creative Developer · Full-Stack Developer · AI Builder",
     description:
-      "Portfolio of Pawan Suthar, MERN stack developer and automation specialist. Projects, resume, and contact.",
+      "Building practical digital products, AI-assisted workflows, and immersive web experiences. Featuring AutoFlow, Laxmi Carving & Furniture, and 3D web experiments.",
     type: "website",
     url: "https://PawanSuthar.dev/",
     images: [
@@ -44,9 +51,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pawan Suthar | Full-Stack Developer",
+    title: "Pawan Suthar | Creative & Full-Stack Developer",
     description:
-      "Portfolio of Pawan Suthar, MERN stack developer and automation specialist.",
+      "Practical digital products, MERN & PHP/MySQL systems, AI-assisted development, and 3D web experimentation.",
     images: ["/og-image.png"],
     site: "@pawansuthar310",
   },
@@ -66,22 +73,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} dark h-full antialiased`}
     >
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <div className="w-full">
+      <body className="min-h-full flex flex-col bg-[#050507] text-[#f4f4f6] selection:bg-sky-300/30 selection:text-sky-100">
+        <div className="noise-overlay" aria-hidden="true" />
+        <CustomCursor />
+        <SmoothScroll>
           <Navbar />
-        </div>
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
+          <main className="flex-1 w-full">{children}</main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { Send } from "lucide-react";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [status, setStatus] = useState<string | null>(null);
+  const [status, setStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -32,22 +35,33 @@ export default function ContactForm() {
       const result = await response.json();
 
       if (result.success) {
-        setStatus("Message sent! I'll reply soon.");
+        setStatus({ type: "ok", text: "Message sent! I'll reply soon." });
         setForm({ name: "", email: "", message: "" });
       } else {
-        setStatus("Failed to send message. Please try again later.");
+        setStatus({
+          type: "err",
+          text: "Failed to send message. Please try again or email directly.",
+        });
       }
     } catch {
-      setStatus("An error occurred. Please try again later.");
+      setStatus({
+        type: "err",
+        text: "An error occurred. Please try again later.",
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium mb-1">Name</label>
+        <label
+          htmlFor="name"
+          className="block font-mono text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2"
+        >
+          Name
+        </label>
         <input
           type="text"
           id="name"
@@ -55,11 +69,17 @@ export default function ContactForm() {
           value={form.name}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          placeholder="Your name"
+          className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-100 placeholder:text-zinc-600 focus:border-sky-300/60 transition-colors"
         />
       </div>
       <div>
-        <label htmlFor="email" className="block text-sm font-medium mb-1">Email</label>
+        <label
+          htmlFor="email"
+          className="block font-mono text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2"
+        >
+          Email
+        </label>
         <input
           type="email"
           id="email"
@@ -67,11 +87,17 @@ export default function ContactForm() {
           value={form.email}
           onChange={handleChange}
           required
-          className="w-full px-4 py-2 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          placeholder="you@example.com"
+          className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-100 placeholder:text-zinc-600 focus:border-sky-300/60 transition-colors"
         />
       </div>
       <div>
-        <label htmlFor="message" className="block text-sm font-medium mb-1">Message</label>
+        <label
+          htmlFor="message"
+          className="block font-mono text-xs uppercase tracking-[0.16em] text-zinc-400 mb-2"
+        >
+          Message
+        </label>
         <textarea
           id="message"
           name="message"
@@ -79,17 +105,27 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           rows={5}
-          className="w-full px-4 py-2 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          placeholder="Tell me about your project or role..."
+          className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-100 placeholder:text-zinc-600 focus:border-sky-300/60 transition-colors resize-none"
         />
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="w-full py-2 rounded-md bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-zinc-50 text-zinc-950 font-semibold text-sm hover:bg-sky-200 transition-colors disabled:opacity-60"
       >
-        {loading ? "Sending..." : "Send Message"}
+        <Send size={15} />
+        <span>{loading ? "Sending..." : "Send Message"}</span>
       </button>
-      {status && <div className="text-green-600 dark:text-green-400 text-sm mt-2">{status}</div>}
+      {status && (
+        <div
+          className={`text-sm font-mono ${
+            status.type === "ok" ? "text-emerald-300" : "text-rose-300"
+          }`}
+        >
+          {status.text}
+        </div>
+      )}
     </form>
   );
 }

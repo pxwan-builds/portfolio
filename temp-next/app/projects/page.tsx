@@ -1,62 +1,120 @@
 import Link from "next/link";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { GithubIcon } from "@/components/SocialIcons";
+import { PROJECTS } from "@/data/portfolio";
 
 export default function ProjectsIndex() {
   return (
-    <div className="max-w-6xl mx-auto p-6">
-      <h1 className="text-3xl font-bold mb-6">Projects</h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* SnapReminder Card */}
-        <div className="group relative p-6 rounded-3xl bg-gradient-to-br from-blue-900/10 to-zinc-900/30 border border-blue-900/20 shadow-md card-animate flex flex-col transition-base" tabIndex={0}>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-blue-100 flex items-center justify-center rounded-xl text-blue-700 font-bold text-2xl">SR</div>
-            <h3 className="font-semibold text-xl">snapReminder</h3>
-          </div>
-          <p className="text-zinc-500 text-sm mb-3">OCR-driven reminders with Tesseract.js, JWT auth, and automated email alerts.</p>
-          <div className="flex flex-wrap gap-2 mb-3">
-            <span className="px-3 py-1 text-xs rounded-full bg-blue-900/20 text-blue-700 border border-blue-800/30">React 18</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-blue-900/20 text-blue-700 border border-blue-800/30">Node.js</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-blue-900/20 text-blue-700 border border-blue-800/30">MongoDB</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-blue-900/20 text-blue-700 border border-blue-800/30">Tesseract.js</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-blue-900/20 text-blue-700 border border-blue-800/30">JWT</span>
-          </div>
-          <ul className="list-disc list-inside text-zinc-400 text-xs mb-4 pl-2">
-            <li>OCR-assisted reminder engine for timetable images</li>
-            <li>Priority-based task automation</li>
-            <li>JWT-secured endpoints & Nodemailer notifications</li>
-            <li>Modular group/circle management</li>
-          </ul>
-          <div className="flex gap-3 mt-auto">
-            <a href="https://github.com/code-addicts/snapReminder" target="_blank" rel="noreferrer" className="text-blue-700 hover:underline text-xs">GitHub</a>
-            <a href="https://snapreminder.netlify.app/" target="_blank" rel="noreferrer" className="text-blue-700 hover:underline text-xs">Live Demo</a>
-            <Link href="/projects/snapReminder" className="ml-auto text-blue-700 hover:underline text-xs">Details →</Link>
-          </div>
+    <div className="min-h-screen pt-32 pb-24 px-6 md:px-12 lg:px-20 studio-grid">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-14">
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-sky-300/90 mb-3">
+            02 / Project Archive
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-zinc-50 mb-4">
+            Selected Projects &amp; Experiments
+          </h1>
+          <p className="text-zinc-400 text-base md:text-lg max-w-2xl">
+            Full-stack products, real-world business showcases, PHP/MySQL systems, Linux utilities, and experimental 3D web prototypes.
+          </p>
         </div>
 
-        {/* AutoFlow Card */}
-        <div className="group relative p-6 rounded-3xl bg-gradient-to-br from-emerald-100/10 to-zinc-900/30 border border-emerald-900/20 shadow-md card-animate flex flex-col transition-base" tabIndex={0}>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-emerald-100 flex items-center justify-center rounded-xl text-emerald-700 font-bold text-2xl">AF</div>
-            <h3 className="font-semibold text-xl">AutoFlow</h3>
-          </div>
-          <p className="text-zinc-500 text-sm mb-3">Vehicle lifecycle automation platform with predictive maintenance and compliance tracking.</p>
-          <div className="flex flex-wrap gap-2 mb-3">
-            <span className="px-3 py-1 text-xs rounded-full bg-emerald-900/20 text-emerald-700 border border-emerald-800/30">React.js</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-emerald-900/20 text-emerald-700 border border-emerald-800/30">Express.js</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-emerald-900/20 text-emerald-700 border border-emerald-800/30">MongoDB</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-emerald-900/20 text-emerald-700 border border-emerald-800/30">Tesseract.js</span>
-            <span className="px-3 py-1 text-xs rounded-full bg-emerald-900/20 text-emerald-700 border border-emerald-800/30">jsPDF</span>
-          </div>
-          <ul className="list-disc list-inside text-zinc-400 text-xs mb-4 pl-2">
-            <li>Automated OCR for PUC/insurance expiry</li>
-            <li>Dynamic dashboard & real-time compliance</li>
-            <li>Role-based access (Admin, Manager, Driver)</li>
-            <li>Predictive maintenance & reporting</li>
-          </ul>
-          <div className="flex gap-3 mt-auto">
-            <a href="https://github.com/code-addicts/AutoFlow" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline text-xs">GitHub</a>
-            <a href="https://autoflow-teal.vercel.app/login" target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline text-xs">Live Demo</a>
-            <Link href="/projects/autoflow" className="ml-auto text-emerald-700 hover:underline text-xs">Details →</Link>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {PROJECTS.map((project) => {
+            const statusClass =
+              project.status === "Experimental / In Development"
+                ? "bg-amber-400/10 border-amber-400/30 text-amber-300"
+                : project.status === "Business Project"
+                ? "bg-amber-300/10 border-amber-300/30 text-amber-200"
+                : project.status === "Flagship"
+                ? "bg-emerald-400/10 border-emerald-400/30 text-emerald-300"
+                : "bg-white/[0.04] border-white/10 text-zinc-300";
+
+            return (
+              <article
+                key={project.slug}
+                className="group rounded-3xl glass-panel p-7 md:p-9 flex flex-col justify-between hover:border-sky-300/35 transition-colors"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-sky-300">
+                      {project.id} / {project.category}
+                    </span>
+                    <span
+                      className={`px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider border ${statusClass}`}
+                    >
+                      {project.status}
+                    </span>
+                  </div>
+
+                  <h2 className="font-display text-3xl font-bold text-zinc-50 mb-2">
+                    {project.title}
+                  </h2>
+                  <p className="font-mono text-xs uppercase tracking-[0.15em] text-zinc-400 mb-4">
+                    {project.subtitle}
+                  </p>
+                  <p className="text-zinc-300 text-sm md:text-base leading-relaxed mb-6">
+                    {project.overview}
+                  </p>
+
+                  <ul className="space-y-2 mb-6">
+                    {project.implementation.slice(0, 3).map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-xs md:text-sm text-zinc-400"
+                      >
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-300 shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-5 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-50 text-zinc-950 font-medium text-xs md:text-sm hover:bg-sky-200 transition-colors"
+                  >
+                    <span>Case Study</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                  {project.liveDemo && (
+                    <a
+                      href={project.liveDemo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 text-zinc-200 hover:border-sky-300/40 text-xs md:text-sm transition-colors"
+                    >
+                      <ExternalLink size={13} />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/10 text-zinc-400 hover:text-zinc-100 text-xs md:text-sm transition-colors ml-auto"
+                    >
+                      <GithubIcon size={13} />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </div>
